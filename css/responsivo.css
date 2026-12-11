@@ -1,0 +1,221 @@
+/* ==========================================================
+   AJUSTES · LIGHTBOX E CELULAR
+   Carregado DEPOIS do style.css (veja o <link> no index.html),
+   por isso só precisa repetir as regras que mudam.
+   Se preferir um arquivo só, copie este conteúdo para o final
+   do style.css e apague o <link> extra.
+   ========================================================== */
+
+/* Altura de tela "de verdade": no celular o 100vh ignora a barra do
+   navegador e corta o fim da página; o 100dvh acompanha a barra. */
+:root { --vh: 100vh; }
+@supports (height: 100dvh) { :root { --vh: 100dvh; } }
+
+.hero,
+.contact      { min-height: var(--vh); }
+.reel__sticky { height: var(--vh); }
+
+
+/* ==========================================================
+   LIGHTBOX (player do YouTube)
+   O tamanho agora é calculado pela ALTURA da janela: o vídeo
+   nunca passa da tela, no PC ou no celular.
+   --lb-chrome = espaço reservado para título, margens e respiro.
+   ========================================================== */
+.lightbox { --lb-chrome: 6rem; padding: .75rem; }
+
+/* Horizontal: largura = menor entre 92% da tela, 1200px e
+   (altura disponível × 16/9) */
+.lightbox__content {
+  width: min(92vw, 1200px, calc((var(--vh) - var(--lb-chrome)) * 16 / 9));
+}
+
+/* Vertical: largura = menor entre 92% da tela e (altura disponível × 9/16) */
+.lightbox__content.is-vertical {
+  width: min(92vw, calc((var(--vh) - var(--lb-chrome)) * 9 / 16));
+}
+
+.lightbox__video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.lightbox__content.is-vertical .lightbox__video {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 0;
+}
+
+.lightbox__meta { flex-wrap: wrap; }
+
+/* Botão X: preso ao canto da TELA (não do vídeo), por cima do player,
+   com área de toque de 44px+. Nunca mais some para fora da janela. */
+.lightbox__close {
+  position: fixed;
+  top: max(.75rem, env(safe-area-inset-top));
+  right: max(.75rem, env(safe-area-inset-right));
+  width: 2.75rem;
+  height: 2.75rem;
+  z-index: 5;
+  background: rgba(0, 0, 0, .75);
+}
+
+/* Celular deitado (pouca altura): esconde o título para o vídeo crescer */
+@media (max-height: 500px) {
+  .lightbox { --lb-chrome: 1.5rem; }
+  .lightbox__meta { display: none; }
+}
+
+
+/* ==========================================================
+   CELULAR
+   ========================================================== */
+
+/* Telas de toque não têm mouse: o cursor customizado só atrapalharia */
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none !important; }
+}
+
+/* Barra de progresso fixa no rodapé respeita a barra do iPhone */
+.timeline { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+
+@media (max-width: 480px) {
+  /* Menu: logo + 4 links não cabiam em 360px. Esconde "Sobre"
+     (a seção continua acessível rolando a página). */
+  .nav { gap: .75rem; letter-spacing: .12em; }
+  .nav a:nth-child(3) { display: none; }
+
+  /* "PAOLA" no limite da largura: reduz um pouco para não cortar */
+  .hero__title { font-size: 20vw; }
+
+  /* Títulos dos cards verticais (2 por linha) */
+  .card--9x16 .card__title { font-size: .95rem; }
+  .card__meta { left: .75rem; right: .75rem; bottom: .75rem; }
+
+  /* Botões de contato: o e-mail comprido passava da tela */
+  .btn {
+    padding: 1rem 1.25rem;
+    font-size: .75rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .contact__copy { margin-top: 4rem; }
+}
+
+.hero__letters.ink-ready .hero__letter {  /* todas as letras, quando o ink.js estiver ativo */
+  -webkit-background-clip: text;          /* recorta o fundo no formato da letra (Safari/Chrome) */
+  background-clip: text;                  /* mesma coisa, versão padrão */
+  color: transparent;                     /* esconde a cor do texto para o fundo aparecer */
+  padding: 0 .06em;                       /* alarga o fundo para não cortar a borda da letra */
+  margin: 0 -.06em;                       /* compensa o padding, mantendo o espaçamento */
+}
+.menu-toggle { display: none; }          /* no computador não há botão */
+
+.mobile-menu {
+  position: fixed;                       /* preso à tela */
+  inset: 0;                              /* ocupa a tela inteira */
+  z-index: 35;                           /* acima do site, abaixo do cabeçalho (40) */
+  display: flex;                         /* permite centralizar */
+  align-items: center;                   /* centro vertical */
+  justify-content: center;               /* centro horizontal */
+  background: var(--background);         /* fundo escuro do site */
+  opacity: 0;                            /* começa transparente */
+  visibility: hidden;                    /* e sem receber toques */
+  transition: opacity .3s, visibility .3s; /* abre e fecha suave */
+}
+.mobile-menu.is-open {                   /* classe que o menu.js liga */
+  opacity: 1;                            /* aparece */
+  visibility: visible;                   /* passa a receber toques */
+}
+.mobile-menu nav {
+  display: flex;                         /* organiza os links */
+  flex-direction: column;                /* um embaixo do outro */
+  gap: 2rem;                             /* espaço entre eles */
+  text-align: center;                    /* centraliza o texto */
+  font-family: var(--font-display);      /* fonte dos títulos */
+  font-size: 1.75rem;                    /* grande o bastante para o dedo */
+  text-transform: uppercase;             /* maiúsculas */
+}
+
+@media (max-width: 767px) {              /* só no celular (mesmo limite do menu.js) */
+  .nav { display: none; }                /* esconde o menu do computador */
+  .menu-toggle {
+    display: flex;                       /* mostra o botão */
+    flex-direction: column;              /* linhas empilhadas */
+    justify-content: center;             /* centro vertical */
+    align-items: center;                 /* centro horizontal */
+    gap: 6px;                            /* espaço entre as linhas */
+    width: 44px;                         /* área de toque */
+    height: 44px;                        /* área de toque */
+    margin: -10px 0;                     /* não aumenta a altura do cabeçalho */
+  }
+  .menu-toggle span {
+    width: 24px;                         /* comprimento da linha */
+    height: 2px;                         /* espessura */
+    background: var(--foreground);       /* cor clara */
+    transition: transform .3s;           /* anima até virar X */
+  }
+  body.menu-open .menu-toggle span:first-child { transform: translateY(4px) rotate(45deg); }  /* linha de cima do X */
+  body.menu-open .menu-toggle span:last-child  { transform: translateY(-4px) rotate(-45deg); } /* linha de baixo do X */
+}
+
+@media (min-width: 768px) {              /* computador */
+  .mobile-menu { display: none; }        /* o painel nunca aparece */
+}
+
+/* VÍDEOS HORIZONTAIS: lista vertical no celular (em pé ou deitado) */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .reel { height: auto; padding: 5rem 0 3rem; }  /* tira os 320vh que existiam só para o carrossel */
+  .reel__sticky {
+    position: static;                  /* a seção deixa de ficar presa na tela */
+    height: auto;                      /* altura acompanha o conteúdo */
+    overflow: visible;                 /* não corta os vídeos de baixo */
+  }
+  .reel__track {
+    flex-direction: column;            /* um vídeo embaixo do outro */
+    align-items: center;               /* centraliza os cards */
+    width: 100%;                       /* ocupa só a largura da tela */
+    transform: none !important;        /* anula o deslize lateral aplicado pelo JavaScript */
+  }
+  .card--reel { width: 100%; max-width: 32rem; }  /* card inteiro visível, sem ficar gigante deitado */
+  .card--16x9 .card__title { font-size: 1.1rem; } /* título cabe no card menor */
+  .reel__end {
+    width: 100%;                       /* a frase "Agora vira o celular" usa a linha toda */
+    justify-content: center;           /* centraliza */
+    text-align: center;                /* inclusive se quebrar em duas linhas */
+    margin-top: 2rem;                  /* separa do último vídeo */
+  }
+}
+
+/* TEXTO SOBRE EDIÇÃO: menor no celular */
+@media (max-width: 767px) {
+  .about { padding: 5rem 1rem; }       /* menos espaço em cima e embaixo */
+  .about__manifesto { font-size: 1.25rem; line-height: 1.3; } /* era 1.875rem */
+  .about__name { font-size: 1.15rem; } /* nomes dos serviços acompanham */
+}
+
+
+@media (max-width: 767px) {            /* só no celular */
+  .marquee__row { animation: faixa 60s linear infinite; } /* gira sozinha e ignora o scroll */
+  .marquee__row--right { animation-direction: reverse; }  /* segunda fileira ao contrário */
+}
+@keyframes faixa {
+  to { transform: translateX(calc(-50% - 1rem)); } /* anda uma cópia inteira e metade do espaço */
+}
+
+@media (max-width: 767px) {            /* só no celular */
+  .reel__end {
+    display: block;                    /* a frase volta a fluir como texto normal */
+    width: 100%;                       /* usa a largura disponível */
+    text-align: center;                /* centraliza as linhas */
+    font-size: 1.5rem;                 /* cabe sem encostar nas bordas */
+    line-height: 1.2;                  /* respiro entre as linhas */
+  }
+  .hero {
+    justify-content: center;           /* nome e texto no meio, não presos embaixo */
+    padding: 5rem 1rem;                /* mesmo respiro em cima e embaixo */
+  }
+}

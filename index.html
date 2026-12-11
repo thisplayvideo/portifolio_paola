@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paola — Editora de vídeo</title>
+<meta name="description" content="Portfólio da Paola, editora de vídeo: filmes horizontais em 16:9 e reels verticais em 9:16.">
+<meta name="author" content="Paola">
+<meta property="og:title" content="Paola — Editora de vídeo">
+<meta property="og:description" content="Portfólio da Paola, editora de vídeo.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+
+<div id="scene" class="scene" aria-hidden="true">
+  <div class="aurora aurora--1"></div>
+  <div class="aurora aurora--2"></div>
+  <div class="aurora aurora--3"></div>
+  <canvas id="scene-canvas"></canvas>
+</div>
+
+<div class="film-grain" aria-hidden="true"></div>
+<div id="cursor" class="cursor" aria-hidden="true"><span class="cursor__ring"></span></div>
+
+<header class="header">                                  <!-- cabeçalho fixo -->
+  <a href="#top" data-cursor="link" class="logo">Paola<span class="logo__dot">.</span></a> <!-- logo -->
+  <nav class="nav" aria-label="Seções">                  <!-- menu do computador -->
+    <a href="#horizontal" data-cursor="link">Horizontal</a> <!-- link -->
+    <a href="#vertical" data-cursor="link">Vertical</a>  <!-- link -->
+    <a href="#sobre" data-cursor="link">Sobre</a>        <!-- link -->
+    <a href="#contato" data-cursor="link">Contato</a>    <!-- link -->
+  </nav>                                                 <!-- fim do menu do computador -->
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"> <!-- botão que o menu.js procura -->
+    <span></span><span></span>                           <!-- as duas linhas do ícone -->
+  </button>                                              <!-- fim do botão -->
+</header>                                                <!-- fim do cabeçalho -->
+
+<div id="mobile-menu" class="mobile-menu">               <!-- painel; fica FORA do header por causa do mix-blend-mode -->
+  <nav aria-label="Menu do celular">                     <!-- lista de links -->
+    <a href="#horizontal">Horizontal</a>                 <!-- link -->
+    <a href="#vertical">Vertical</a>                     <!-- link -->
+    <a href="#sobre">Sobre</a>                           <!-- o "Sobre" volta a aparecer -->
+    <a href="#contato">Contato</a>                       <!-- link -->
+  </nav>                                                 <!-- fim dos links -->
+</div>                                                   <!-- fim do painel -->
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__content" id="hero-content">
+      <h1 class="hero__title">
+        <span class="sr-only">Paola, editora de vídeo</span>
+        <span aria-hidden="true" class="hero__letters">
+          <span class="hero__letter">P</span>
+          <span class="hero__letter">A</span>
+          <span class="hero__letter hero__letter--grad">O</span>
+          <span class="hero__letter">L</span>
+          <span class="hero__letter">A</span>
+        </span>
+      </h1>
+      <div class="hero__meta">
+        <p class="hero__desc">Editora de vídeo. Corto, ritmo e dou cor a histórias — do filme em tela cheia ao reel que prende no primeiro segundo.</p>
+        <a href="#horizontal" data-cursor="link" class="hero__scroll">Role para assistir <span class="hero__arrow">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee__row marquee__row--left" id="marquee-left"></div>
+    <div class="marquee__row marquee__row--right" id="marquee-right"></div>
+  </div>
+
+  <section class="reel" id="horizontal">
+    <div class="reel__sticky">
+      <div class="reel__heading">
+        <p class="kicker">Formato horizontal · 16:9</p>
+        <h2 class="heading-xl">Tela <span class="text-gradient">cheia</span></h2>
+      </div>
+      <div class="reel__track" id="reel-track"></div>
+    </div>
+  </section>
+
+  <section class="wall" id="vertical">
+    <div class="wall__heading">
+      <p class="kicker">Formato vertical · 9:16</p>
+      <h2 class="heading-xl">Na <span class="text-gradient">palma</span> da mão</h2>
+    </div>
+    <div class="wall__grid" id="wall-grid"></div>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2 class="sr-only">Sobre</h2>
+    <div class="about__manifesto" id="manifesto"></div>
+    <ul class="about__services" id="services"></ul>
+  </section>
+
+  <section class="contact" id="contato">
+    <h2 class="contact__title">Bora <span class="text-gradient">editar</span><span class="contact__qm">?</span></h2>
+    <p class="contact__text">Conte o que você quer gravar ou já gravou. Respondo com prazo e orçamento.</p>
+    <div class="contact__actions">
+      <a href="https://wa.me/5511982152136?text=Oi%20Paola!" target="_blank" rel="noreferrer" data-cursor="link" class="btn btn--primary magnetic">WhatsApp · +55 11 98215-2136</a>
+      <a href="mailto:giuliasppaola@gmail.com" data-cursor="link" class="btn btn--outline magnetic">giuliasppaola@gmail.com</a>
+    </div>
+    <p class="contact__copy">© 2026 Paola · Editora de vídeo</p>
+  </section>
+</main>
+
+<div class="timeline" aria-hidden="true">
+  <div class="timeline__inner">
+    <span class="timeline__label" id="timeline-label">00:00:00:00</span>
+    <div class="timeline__ruler">
+      <div class="timeline__fill" id="timeline-fill"></div>
+      <div class="timeline__playhead" id="timeline-playhead"></div>
+    </div>
+    <span class="timeline__label timeline__label--end">00:02:30:00</span>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="lightbox__backdrop" aria-label="Fechar" data-lightbox-close></button>
+  <div class="lightbox__content">
+    <!-- Player do YouTube. O id e a classe continuam os mesmos do antigo <video>,
+         então o resto do site segue usando #lightbox-video (src = link de incorporação). -->
+    <iframe id="lightbox-video" class="lightbox__video"
+            title="Vídeo do projeto"
+            src="about:blank"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="border:0"></iframe>
+    <div class="lightbox__meta">
+      <h2 class="lightbox__title" id="lightbox-title"></h2>
+      <p class="lightbox__subtitle" id="lightbox-subtitle"></p>
+    </div>
+    <button class="lightbox__close" data-lightbox-close aria-label="Fechar">×</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/youtube-lightbox.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/extras.js"></script> 
+</body>
+</html>
