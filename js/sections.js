@@ -94,7 +94,7 @@ window.initAbout = function () {
   const services = [
     { name: 'Montagem e ritmo',   detail: 'Do material bruto à história final.' },
     { name: 'Color grading',      detail: 'Cor com intenção, cena a cena.' },
-    { name: 'Motion e legendas',  detail: 'Títulos animados e legendas dinâmicas.' },
+    { name: 'Vídeos para redes sociais',  detail: 'Reels, Shorts e TikTok prontos para postar, com legenda e capa.' },
     { name: 'Áudio e trilha',       detail: 'Escolha de trilha, efeitos sonoros e ajuste do som para o vídeo ficar redondo.' },
   ];
   list.innerHTML = services.map((s, i) => `
