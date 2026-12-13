@@ -95,7 +95,7 @@ window.initAbout = function () {
     { name: 'Montagem e ritmo',   detail: 'Do material bruto à história final.' },
     { name: 'Color grading',      detail: 'Cor com intenção, cena a cena.' },
     { name: 'Motion e legendas',  detail: 'Títulos animados e legendas dinâmicas.' },
-    { name: 'Sound design',       detail: 'Trilha, efeitos e mixagem.' },
+    { name: 'Áudio e trilha',       detail: 'Escolha de trilha, efeitos sonoros e ajuste do som para o vídeo ficar redondo.' },
   ];
   list.innerHTML = services.map((s, i) => `
     <li>
