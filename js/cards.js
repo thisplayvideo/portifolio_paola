@@ -68,7 +68,7 @@ window.initCards = function (projects) {
     horizontal.forEach((p, i) => track.appendChild(makeCard(p, i, 'reel')));
     const end = document.createElement('div');
     end.className = 'reel__end';
-    end.innerHTML = `Agora vira <em>o celular</em> ↓`;
+    end.innerHTML = `Reels, Shorts <em>e TikTok</em> ↓`;
     track.appendChild(end);
   }
 
